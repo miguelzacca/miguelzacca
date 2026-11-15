@@ -1,0 +1,68 @@
+{
+  "id": "conectei",
+  "name": "Conectei",
+  "category": "Produto digital / SaaS",
+  "summary": "Uma plataforma para a operação imobiliária, da pesquisa ao relacionamento e à publicação.",
+  "url": "https://conecteimob.com.br",
+  "image": "assets/projects/conectei-cover.webp",
+  "imageAlt": "Painel da Conectei em desktop, com dados demonstrativos.",
+  "color": "#b09c76",
+  "kind": "product",
+  "stack": [
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Web + PWA"
+  ],
+  "highlights": [
+    "Pesquisa e contexto",
+    "CRM e rotina comercial",
+    "Dados e automações"
+  ],
+  "sections": [
+    {
+      "title": "Um percurso de trabalho.",
+      "body": "O corretor encontra um imóvel, retoma uma conversa, organiza a negociação e acompanha os próximos passos. A Conectei reúne essas etapas em um produto para profissionais e equipes imobiliárias."
+    },
+    {
+      "title": "Começar por uma informação conhecida.",
+      "body": "A pesquisa parte de um endereço ou edifício. Os campos acompanham o tipo de busca, e o histórico permite voltar a uma consulta sem começar de novo."
+    },
+    {
+      "title": "Dar contexto à decisão.",
+      "body": "Prioridades, atividades e atalhos organizam o painel. Na precificação, o valor recomendado aparece junto de faixa de mercado e indicador de confiança. A estimativa é apoio informativo e não substitui um PTAM."
+    },
+    {
+      "title": "Sustentar a experiência.",
+      "body": "Interface, aplicação, dados e serviços têm responsabilidades distintas. Web e PWA compartilham o produto; autorizações, transações e execuções assíncronas dão continuidade às ações iniciadas na tela. Nas campanhas, o profissional revisa a abordagem antes da execução."
+    }
+  ],
+  "metrics": [
+    {
+      "value": "2M+",
+      "label": "linhas de código efetivo",
+      "note": "Volume informado pelo autor · novembro de 2026. Dependências e arquivos gerados não incluídos."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "assets/projects/conectei-search.webp",
+      "alt": "Pesquisa imobiliária da Conectei por endereço ou edifício.",
+      "caption": "Pesquisa por endereço ou edifício, com histórico para retomar consultas.",
+      "layout": "screen"
+    },
+    {
+      "src": "assets/projects/conectei-cover.webp",
+      "alt": "Visão geral da operação imobiliária na Conectei.",
+      "caption": "Prioridades e atalhos no início da rotina. Interface real com dados demonstrativos.",
+      "layout": "screen"
+    },
+    {
+      "src": "assets/projects/conectei-valuation.webp",
+      "alt": "Relatório de precificação com faixa de mercado e confiança.",
+      "caption": "Estimativa acompanhada de faixa e confiança, para interpretar o valor antes de agir.",
+      "layout": "screen"
+    }
+  ],
+  "order": 1
+}

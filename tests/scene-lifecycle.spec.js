@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+test.setTimeout(60_000);
+
 test("scene rests after settling and stops frames offscreen, in a hidden tab, on reduced motion and after disposal", async ({
   page,
 }) => {

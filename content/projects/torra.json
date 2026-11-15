@@ -1,0 +1,53 @@
+{
+  "id": "torra",
+  "name": "Torra",
+  "category": "Exploração de interface / Café",
+  "summary": "Tipografia editorial, filme de café e um mostrador de torra conectam a experiência.",
+  "url": "https://universedigital.com.br/portfolio/torra/",
+  "image": "assets/projects/torra-cover.png",
+  "imageAlt": "Abertura da exploração Torra com marca tipográfica e janela de filme.",
+  "color": "#c8743a",
+  "kind": "study",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "GSAP",
+    "Canvas"
+  ],
+  "highlights": [
+    "Filme por frames",
+    "Cardápio radial",
+    "Ritual e materialidade"
+  ],
+  "sections": [
+    {
+      "title": "O filme ocupa a marca.",
+      "body": "Uma janela entre as palavras cresce até se tornar o palco da narrativa. A tipografia, o papel e o enquadramento do café estabelecem o caráter editorial da exploração."
+    },
+    {
+      "title": "Cada assunto encontra uma forma.",
+      "body": "O cardápio usa um disco central; origens combinam fotografia e informação; a torra vira mostrador. O movimento muda de função conforme o conteúdo, em vez de repetir a mesma entrada em todas as seções."
+    },
+    {
+      "title": "Exploração de interface.",
+      "body": "Esta página faz parte do acervo de explorações. Cardápio, horários e compra são conteúdos demonstrativos da referência; a apresentação não declara uma contratação comercial nem uma operação de venda conectada."
+    }
+  ],
+  "metrics": [],
+  "gallery": [
+    {
+      "src": "assets/projects/torra-cover.png",
+      "alt": "Hero do estudo Torra com palavras e janela de filme.",
+      "caption": "A janela de filme participa da composição da marca.",
+      "layout": "screen"
+    },
+    {
+      "src": "assets/projects/torra-roast.png",
+      "alt": "Mostrador de torra do estudo Torra.",
+      "caption": "A torra é apresentada como instrumento, com leitura de estágio e movimento radial.",
+      "layout": "screen"
+    }
+  ],
+  "order": 4
+}

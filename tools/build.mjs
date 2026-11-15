@@ -3,6 +3,7 @@ import { access, cp, mkdir, readFile, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generatedFiles, syncSeo } from "./seo.mjs";
+import { syncHomeProjects } from "./home.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.resolve(root, "dist");
@@ -21,6 +22,7 @@ await build({
 });
 
 if (!sceneOnly) {
+  await syncHomeProjects();
   await syncSeo();
   const html = await readFile(path.join(root, "index.html"), "utf8");
   const issues = [];
@@ -112,8 +114,10 @@ if (!sceneOnly) {
     "index.html",
     "links",
     "styles.css",
+    "work.css",
     "script.js",
     "journey.js",
+    "projetos",
     "robots.txt",
     "sitemap.xml",
     "README.md",

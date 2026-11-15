@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import TurndownService from "turndown";
@@ -38,6 +38,7 @@ export function structuredData(profile) {
         mainEntity: ref(`${url}#person`), about: [ref(`${url}#person`), ref(`${url}#conectei`)],
         primaryImageOfPage: { "@type": "ImageObject", url: socialImage.url, width: socialImage.width, height: socialImage.height, caption: socialImage.alt },
         hasPart: [
+          { "@type": "WebPageElement", "@id": `${url}#projetos`, name: "Projetos selecionados" },
           { "@type": "WebPageElement", "@id": `${url}#engenharia`, name: "Engenharia do produto" },
           { "@type": "WebPageElement", "@id": `${url}#sobre`, name: "Sobre Miguel Zacca" },
           { "@type": "WebPageElement", "@id": `${url}#contato`, name: "Contatos profissionais" },
@@ -121,6 +122,8 @@ export function landingMarkdown(html, url) {
 }
 
 export async function renderSeo() {
+  const projectFiles = (await readdir(path.join(root, "content/projects"))).filter(name => name.endsWith(".json"));
+  const projectIds = await Promise.all(projectFiles.map(async name => JSON.parse(await readFile(path.join(root, "content/projects", name), "utf8")).id));
   const profile = JSON.parse(await readFile(path.join(root, "content/profile.json"), "utf8"));
   const originalHtml = await readFile(path.join(root, "index.html"), "utf8");
   const originalReadme = await readFile(path.join(root, "README.md"), "utf8");
@@ -155,7 +158,7 @@ export async function renderSeo() {
     "index.md": markdown, "llms.txt": llms,
     "llms-full.txt": `${markdown}\n---\n\n# Documentação pública da Conectei\n\nFonte: https://github.com/miguelzacca/miguelzacca\n\n${absoluteReadme}\n`,
     "profile.jsonld": `${JSON.stringify(graph, null, 2)}\n`,
-    "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${url}</loc>\n    <lastmod>${profile.updated}</lastmod>\n  </url>\n  <url>\n    <loc>${links.url}</loc>\n    <lastmod>${links.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>\n`,
+    "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${url}</loc>\n    <lastmod>${profile.updated}</lastmod>\n  </url>\n  <url>\n    <loc>${links.url}</loc>\n    <lastmod>${links.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n${projectIds.map(id => `  <url><loc>${url}projetos/${id}/</loc><lastmod>${profile.updated}</lastmod></url>`).join("\n")}\n</urlset>\n`,
   };
 }
 

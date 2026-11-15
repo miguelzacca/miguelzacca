@@ -325,10 +325,10 @@ export function createSignature(
       powerPreference: "low-power",
       failIfMajorPerformanceCaveat: true,
     });
-    renderer.setClearColor(0xeee9df, 0);
+    renderer.setClearColor(0x10110f, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -337,12 +337,14 @@ export function createSignature(
     const generator = new THREE.PMREMGenerator(renderer);
     environment = generator.fromScene(room, 0.025);
     scene.environment = environment.texture;
-    scene.environmentIntensity = 0.82;
+    scene.environmentIntensity = 1.04;
     room.dispose();
     generator.dispose();
 
-    scene.add(new THREE.HemisphereLight(0xfbf8ee, 0x373b37, 1.4));
-    const key = new THREE.DirectionalLight(0xfffbef, 3.0);
+    // Neutral softboxes keep the metal legible against the charcoal page;
+    // a warm lower reflection belongs to the same coral used by the controls.
+    scene.add(new THREE.HemisphereLight(0xf0f4f3, 0x18222c, 1.6));
+    const key = new THREE.DirectionalLight(0xf1f4f2, 3.2);
     key.position.set(-260, 450, 1600);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
@@ -360,10 +362,10 @@ export function createSignature(
     key.shadow.camera.updateProjectionMatrix();
     shadowResources.add(key.shadow);
     scene.add(key);
-    const edge = new THREE.DirectionalLight(0xe4ebe4, 3.2);
+    const edge = new THREE.DirectionalLight(0xa8c5db, 3.9);
     edge.position.set(650, 200, -400);
     scene.add(edge);
-    const fill = new THREE.DirectionalLight(0xa6ad9d, 1.0);
+    const fill = new THREE.DirectionalLight(0xff8d68, 1.45);
     fill.position.set(-350, -500, 450);
     scene.add(fill);
 
@@ -396,40 +398,42 @@ export function createSignature(
 
     const graphite = ownMaterial(
       new THREE.MeshStandardMaterial({
-        color: 0x252b26,
-        metalness: 0.74,
-        roughness: 0.41,
+        color: 0x424a50,
+        metalness: 0.82,
+        roughness: 0.34,
         roughnessMap,
-        envMapIntensity: 0.9,
+        envMapIntensity: 1.02,
       }),
     );
     const aluminum = ownMaterial(
       new THREE.MeshStandardMaterial({
-        color: 0xa6aa9b,
+        color: 0xb7bfbd,
         metalness: 0.87,
-        roughness: 0.32,
+        roughness: 0.29,
         roughnessMap,
-        envMapIntensity: 1.08,
+        envMapIntensity: 1.16,
       }),
     );
     const darkInset = ownMaterial(
       new THREE.MeshStandardMaterial({
-        color: 0x171d19,
+        color: 0x0b0e10,
         metalness: 0.4,
         roughness: 0.5,
       }),
     );
-    const brass = ownMaterial(
+    const vermilion = ownMaterial(
       new THREE.MeshStandardMaterial({
-        color: 0xaf8850,
-        metalness: 0.83,
-        roughness: 0.31,
-        envMapIntensity: 0.85,
+        color: 0xff6b45,
+        metalness: 0.42,
+        roughness: 0.3,
+        emissive: 0xa52f14,
+        emissiveIntensity: 0.1,
+        envMapIntensity: 0.75,
       }),
     );
     const insetAluminum = ownMaterial(
       new THREE.MeshStandardMaterial({
-        color: 0x62685b,
+        color: 0x68747b,
         metalness: 0.78,
         roughness: 0.39,
       }),
@@ -448,8 +452,8 @@ export function createSignature(
       ownGeometry(new THREE.PlaneGeometry(7.6, 6.0)),
       ownMaterial(
         new THREE.ShadowMaterial({
-          opacity: 0.045,
-          color: 0x323a2b,
+          opacity: 0.07,
+          color: 0x050708,
           depthWrite: false,
         }),
       ),
@@ -473,7 +477,7 @@ export function createSignature(
     slotGeometry.translate(0, 0, 0.017);
     for (const [geometry, material] of [
       [socketGeometry, darkInset],
-      [boltGeometry, brass],
+      [boltGeometry, vermilion],
       [slotGeometry, darkInset],
     ]) {
       const mesh = new THREE.InstancedMesh(geometry, material, 14);
@@ -523,7 +527,7 @@ export function createSignature(
         ownGeometry(
           new THREE.BoxGeometry(beamWidth * 0.72, 0.012, depth * 0.79),
         ),
-        brass,
+        vermilion,
         2,
       );
       inserts.setMatrixAt(

@@ -1,335 +1,235 @@
-/* The sculpture's score, in document coordinates. Scroll remains entirely native. */
-const clamp = (value) => Math.max(0, Math.min(1, value));
+/* One persistent MZ: identity → aperture → identity. Native scroll is the score. */
+const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const mix = (a, b, p) => a + (b - a) * p;
 const smooth = (p) => p * p * (3 - 2 * p);
-const rect = (el) => {
-  const r = el.getBoundingClientRect();
-  return {
-    x: r.left + r.width / 2,
-    y: r.top + window.scrollY + r.height / 2,
-    width: r.width,
-    height: r.height,
-    top: r.top + window.scrollY,
-    bottom: r.bottom + window.scrollY,
-  };
-};
 const form = {
   resolved: { cross: 1, angle: [0.14, -0.52, -0.04] },
-  exploded: { cross: 0.9, angle: [0.3, 0.55, -0.2] },
-  helix: { cross: 0.78, angle: [0.48, 1.2, 0.24] },
+  exploded: { cross: 0.88, angle: [0.4, 0.9, -0.18] },
+  helix: { cross: 0.78, angle: [0.55, 1.75, -0.16] },
   spine: { cross: 0.8, angle: [0.2, -0.65, 0.12] },
   frame: { cross: 0.24, angle: [0, 0, 0] },
-  corners: { cross: 0.23, angle: [0, 0, 0] },
-  network: { cross: 0.25, angle: [0, 0, 0] },
+  corners: { cross: 0.24, angle: [0, 0, 0] },
 };
 
-export function createJourney() {
-  let keys = [],
-    w = 1,
-    h = 1,
-    mobile = false;
-  const hero = document.querySelector(".hero__sculpture");
-  const bridge = document.querySelector(".assembly__space");
-  const map = document.querySelector(".engineering-map");
-  const screens = [
-    ...document.querySelectorAll(".story-figure .screen-button"),
-  ];
-  const steps = [...document.querySelectorAll(".story-step")];
-  const end = document.querySelector(".contact-emblem");
-  const about = document.querySelector(".about-monogram");
-  const rail = document.querySelector(".capabilities-sculpture");
-  let heroRect;
+function documentRect(element) {
+  if (!element) return null;
+  const r = element.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  const y = finite(window.scrollY);
+  return {
+    x: finite(r.left) + r.width / 2,
+    y: finite(r.top) + y + r.height / 2,
+    width: r.width,
+    height: r.height,
+    top: finite(r.top) + y,
+    bottom: finite(r.top) + y + r.height,
+  };
+}
 
-  function measure() {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    mobile = w <= 700;
-    heroRect = rect(hero);
-    const bridgeRect = rect(bridge);
-    const project = rect(document.querySelector("#conectei"));
-    const heading = rect(document.querySelector(".project__heading"));
-    const story = rect(document.querySelector(".product-story"));
-    const flow = rect(document.querySelector(".connected-flow"));
-    const engineering = rect(document.querySelector("#engenharia"));
-    const mapRect = rect(map);
-    const capabilities = rect(document.querySelector("#capacidades"));
-    const railRect = rect(rail);
-    const aboutRect = rect(about);
-    const contact = rect(document.querySelector("#contato"));
-    const endRect = rect(end);
-    const edge = mobile ? w - 9 : w - 32;
-    const unit = (r) => Math.min(r.width / 6.8, r.height / 5.2);
-    const fixed = (x, y, scale) => ({ x, y, scale });
-    const point = (r, at, scale = unit(r)) => fixed(r.x, r.y - at, scale);
-    const add = (at, pose, bounds, options = {}) =>
-      keys.push({
-        at: Math.max(0, at),
-        pose,
-        ...form[pose],
-        bounds,
-        ratio: 1.74,
-        ...options,
-      });
-    const frameBounds = (index) => {
-      const r = screens[index].getBoundingClientRect();
-      const gap = mobile ? 8 : 22;
-      return {
-        x: r.left + r.width / 2,
-        y: r.top + r.height / 2,
-        scale: (r.width + gap) / 6.12,
-        ratio: (r.width + gap) / (r.height + gap),
-      };
+export function createJourney() {
+  const hero = document.querySelector(".hero__sculpture");
+  const showcase = document.querySelector(".showcase");
+  const screen = document.querySelector(".showcase-screen") ||
+    document.querySelector("[data-project-frame]");
+  const chapters = [...document.querySelectorAll(".showcase-chapter")];
+  const catalog = document.querySelector(".project-index");
+  const about = document.querySelector(".about-monogram");
+  const end = document.querySelector(".contact-emblem");
+  let keys = [];
+  let chapterMarks = [];
+  let chapterEnd = 1;
+  let width = 1;
+  let height = 1;
+  let mobile = false;
+  let heroRect;
+  let catalogQuietRange = null;
+
+  const fixed = (x, y, scale) => ({ x, y, scale });
+  const unit = (r) => Math.max(0.01, Math.min(r.width / 6.8, r.height / 5.2));
+  const point = (r, at, scale = unit(r)) => fixed(r.x, r.y - at, scale);
+
+  // The sticky screen owns the aperture dimensions. Measuring it live keeps the
+  // members registered with the image both while pinned and as the stage exits.
+  function screenBounds() {
+    const r = screen?.getBoundingClientRect();
+    const gap = mobile ? 10 : 22;
+    const w = Math.max(1, finite(r?.width, width * 0.68));
+    const h = Math.max(1, finite(r?.height, w / 1.6));
+    return {
+      x: finite(r?.left, (width - w) / 2) + w / 2,
+      y: finite(r?.top, (height - h) / 2) + h / 2,
+      scale: (w + gap) / 6.12,
+      ratio: (w + gap) / (h + gap),
     };
-    keys = [];
-    add(0, "resolved", point(heroRect, 0), { identity: true });
-    // The mark first follows its page position, then lifts clear as the pieces release.
-    const lift = Math.max(40, heroRect.top + heroRect.height * 0.12);
-    add(lift, "resolved", point(heroRect, lift), { identity: true });
-    const release = Math.max(lift + 120, bridgeRect.top - h * 0.72);
-    add(release, "exploded", fixed(bridgeRect.x, h * 0.49, unit(bridgeRect)), {
-      arc: -0.08,
-    });
-    const spiralAt = Math.max(release + 120, bridgeRect.y - h * 0.48);
-    add(
-      spiralAt,
-      "helix",
-      point(bridgeRect, spiralAt, unit(bridgeRect) * 1.04),
-      { angle: [0.6, 1.9, -0.35] },
-    );
-    if (!mobile) {
-      const headingAt = Math.max(spiralAt + 90, heading.y - h * 0.28);
-      add(headingAt, "exploded", fixed(w * 0.77, h * 0.27, 30), {
-        angle: [0.3, 2.7, 0.24],
-        arc: 0.08,
-      });
-    }
-    const marginAt = Math.max(spiralAt + 190, project.top + 390 - h * 0.3);
-    add(marginAt, "spine", fixed(edge, h * 0.5, mobile ? 8 : 16), {
-      angle: [0.1, 0.7, 0],
-    });
-    if (w >= 1000 && h >= 650) {
-      const entry = story.top - h * 0.68;
-      add(Math.max(marginAt + 60, entry), "corners", frameBounds(0), {
-        live: () => frameBounds(0),
-        arc: 0.03,
-      });
-      add(story.top - 80, "frame", frameBounds(0), {
-        live: () => frameBounds(0),
-      });
-      steps.slice(1).forEach((step, i) => {
-        const threshold = rect(step).top - h * 0.47;
-        add(threshold - 95, "frame", frameBounds(i), {
-          live: () => frameBounds(i),
-        });
-        add(threshold, "corners", frameBounds(i), {
-          live: () => frameBounds(i),
-        });
-        add(threshold + 110, "frame", frameBounds(i + 1), {
-          live: () => frameBounds(i + 1),
-        });
-      });
-      add(story.bottom - h * 0.66, "frame", frameBounds(2), {
-        live: () => frameBounds(2),
-      });
-    } else {
-      // Inline screens can share a tall viewport. Their center-to-center
-      // intervals prevent one frame's entrance from overtaking another's exit.
-      const centers = screens.map((screen) => rect(screen).y - h * 0.5);
-      screens.forEach((_, index) => {
-        const at = centers[index];
-        const previous = index ? centers[index - 1] : marginAt;
-        const next = centers[index + 1] ?? flow.top - h * 0.2;
-        const before = Math.max(60, at - previous);
-        const after = Math.max(60, next - at);
-        add(
-          at - Math.min(h * 0.36, before * 0.35),
-          "corners",
-          frameBounds(index),
-          {
-            live: () => frameBounds(index),
-          },
-        );
-        add(
-          at - Math.min(h * 0.12, before * 0.15),
-          "frame",
-          frameBounds(index),
-          {
-            live: () => frameBounds(index),
-          },
-        );
-        add(at + Math.min(h * 0.15, after * 0.2), "frame", frameBounds(index), {
-          live: () => frameBounds(index),
-        });
-        add(
-          at + Math.min(h * 0.34, after * 0.35),
-          "spine",
-          fixed(edge, h * 0.5, mobile ? 7 : 14),
-        );
-      });
-    }
-    add(flow.top - h * 0.2, "spine", fixed(edge, h * 0.5, mobile ? 7 : 16), {
-      angle: [0.2, 2.3, 0.06],
-    });
-    add(
-      engineering.top - h * 0.15,
-      "helix",
-      fixed(edge, h * 0.37, mobile ? 8 : 19),
-      { angle: [0.65, 4.4, 0.14] },
-    );
-    // The screen frame becomes four open supports around the real HTML responsibilities.
-    const mapAt = mapRect.y - h * 0.51;
-    add(
-      mapAt - h * 0.4,
-      "exploded",
-      fixed(mapRect.x, h * 0.75, unit(mapRect) * 0.75),
-      { angle: [0.7, 5.8, -0.2] },
-    );
-    add(mapAt, "network", point(mapRect, mapAt, mapRect.width / 6.9), {
-      ratio: mapRect.width / mapRect.height,
-      live: () => {
-        const r = map.getBoundingClientRect();
-        return {
-          x: r.left + r.width / 2,
-          y: r.top + r.height / 2,
-          scale: r.width / 6.9,
-          ratio: r.width / r.height,
-        };
-      },
-    });
-    add(
-      mapRect.bottom - h * 0.12,
-      "network",
-      point(mapRect, mapRect.bottom - h * 0.12, mapRect.width / 6.9),
-      {
-        ratio: mapRect.width / mapRect.height,
-        live: () => {
-          const r = map.getBoundingClientRect();
-          return {
-            x: r.left + r.width / 2,
-            y: r.top + r.height / 2,
-            scale: r.width / 6.9,
-            ratio: r.width / r.height,
-          };
-        },
-      },
-    );
-    add(
-      capabilities.top - h * 0.25,
-      "spine",
-      fixed(mobile ? 10 : 30, h * 0.5, mobile ? 7 : 15),
-      { angle: [0.2, 6.1, -0.1] },
-    );
-    const railAt = railRect.y - h * 0.5;
-    add(railAt, "spine", point(railRect, railAt, mobile ? 8 : 27), {
-      angle: [0.2, 6.8, -0.09],
-    });
-    const aboutAt = aboutRect.y - h * 0.45;
-    add(
-      aboutAt - h * 0.35,
-      "helix",
-      fixed(aboutRect.x, h * 0.62, unit(aboutRect)),
-      { angle: [0.7, 8.2, -0.4] },
-    );
-    add(aboutAt, "resolved", point(aboutRect, aboutAt, unit(aboutRect) * 1.2), {
-      angle: [0.14, 5.8, -0.04],
-    });
-    add(
-      aboutRect.bottom - h * 0.08,
-      "resolved",
-      point(aboutRect, aboutRect.bottom - h * 0.08, unit(aboutRect) * 1.2),
-      { angle: [0.14, 5.8, -0.04] },
-    );
-    add(
-      contact.top - h * 0.1,
-      "exploded",
-      fixed(edge, h * 0.44, mobile ? 8 : 19),
-      { angle: [0.45, 7.7, 0.3] },
-    );
-    const finale = endRect.y - h * 0.58;
-    add(
-      finale - h * 0.45,
-      "helix",
-      fixed(endRect.x, h * 0.77, unit(endRect) * 0.8),
-      { angle: [0.65, 8.5, -0.2] },
-    );
-    add(finale, "resolved", point(endRect, finale, unit(endRect) * 1.1), {
-      angle: [0.14, 5.9, -0.035],
-    });
-    // Preserve the original ending, regardless of chapters added after contact.
-    const surfaceEnd =
-      contact.bottom +
-      document.querySelector(".site-footer").getBoundingClientRect().height -
-      h;
-    add(
-      surfaceEnd,
-      "resolved",
-      point(endRect, surfaceEnd, unit(endRect) * 1.1),
-      { angle: [0.14, 5.9, -0.035] },
-    );
-    keys.sort((a, b) => a.at - b.at);
   }
 
-  function state(scrollY, assemblyProgress, reducedMotion) {
-    if (reducedMotion)
-      return {
-        mode: "journey",
-        active: false,
-        opacity: 0,
-        reducedMotion: true,
-      };
+  function measure() {
+    width = Math.max(1, finite(window.innerWidth, 1));
+    height = Math.max(1, finite(window.innerHeight, 1));
+    mobile = width <= 700;
+    keys = [];
+    chapterMarks = [];
+    heroRect = documentRect(hero) || {
+      x: width * 0.72, y: height * 0.54,
+      width: width * 0.4, height: height * 0.5,
+      top: height * 0.29, bottom: height * 0.79,
+    };
+    const add = (at, pose, bounds, options = {}) => {
+      keys.push({
+        at: Math.max(0, finite(at)), pose, bounds,
+        ...form[pose], ratio: 1.74, ...options,
+      });
+    };
+    const showRect = documentRect(showcase);
+    const chapterRects = chapters.map(documentRect).filter(Boolean);
+    const catalogRect = documentRect(catalog);
+    const aboutRect = documentRect(about);
+    const endRect = documentRect(end);
+    catalogQuietRange = catalogRect ? {
+      start: catalogRect.top - height * 0.8,
+      end: catalogRect.bottom - height * 0.2,
+    } : null;
+    const hiddenDock = fixed(width - (mobile ? 10 : 24), height * 0.5, mobile ? 8 : 14);
+
+    add(0, "resolved", point(heroRect, 0), { identity: true });
+    const lift = Math.max(40, heroRect.top + heroRect.height * 0.12);
+    add(lift, "resolved", point(heroRect, lift), { identity: true });
+    let lastVisible = lift;
+
+    if (showRect && screen) {
+      const firstChapter = chapterRects[0] || showRect;
+      const first = Math.max(lift + 160, firstChapter.top - height * 0.08);
+      const release = Math.max(lift + 55, Math.min(first - height * 0.32, showRect.top - height * 0.54));
+      const travel = Math.max(50, first - release);
+      const frame = screenBounds();
+      // Close-up to wide: pieces leave the identity as a complete object, orbit
+      // once through the reserved screen area, then become its actual aperture.
+      add(release, "exploded", fixed(frame.x, height * 0.5, unit(heroRect) * 1.04), {
+        angle: [0.48, 1.15, -0.2], arc: mobile ? 0.025 : -0.07,
+      });
+      add(release + travel * 0.42, "helix", fixed(frame.x, height * 0.53, Math.min(frame.scale * 0.7, height * 0.1)), {
+        angle: [0.58, 2.15, -0.19], arc: mobile ? -0.025 : 0.045,
+      });
+      add(first - travel * 0.2, "corners", frame, { live: screenBounds });
+      add(first, "frame", frame, { live: screenBounds });
+
+      // Root uses these same marks for the image/caption change. At the exact
+      // mark the aperture is open, so the next project arrives between members;
+      // both reverse scroll and direct navigation resolve to the same pose.
+      chapterMarks = chapterRects.map((r) => r.top - height * 0.35);
+      if (!chapterMarks.length) chapterMarks = [showRect.top - height * 0.35];
+      chapterMarks.slice(1).forEach((mark, i) => {
+        const previous = i ? chapterMarks[i] : first;
+        const next = chapterMarks[i + 2] ?? mark + height * 0.75;
+        const availableBefore = Math.max(25, mark - previous);
+        const availableAfter = Math.max(25, next - mark);
+        const opening = Math.min(height * 0.13, availableBefore * 0.26);
+        const closing = Math.min(height * 0.16, availableAfter * 0.28);
+        add(mark - opening, "frame", frame, { live: screenBounds });
+        add(mark, "corners", frame, { live: screenBounds });
+        add(mark + closing, "frame", frame, { live: screenBounds });
+      });
+      const lastChapter = chapterRects.at(-1) || showRect;
+      chapterEnd = Math.max(chapterMarks.at(-1) + 1, lastChapter.bottom - height * 0.35);
+      lastVisible = Math.max(first + height * 0.22, showRect.bottom - height, chapterEnd - height * 0.22);
+      add(lastVisible, "frame", frame, { live: screenBounds });
+    }
+
+    // The catalog is a reading surface. Nothing follows its rows or crosses
+    // their titles; the sculpture retires completely until a reserved slot.
+    const hideAt = Math.max(lastVisible + 60, (catalogRect?.top ?? lastVisible + height) - height * 0.62);
+    add(hideAt, "spine", hiddenDock, { transit: true });
+    let parkedAt = hideAt;
+
+    if (aboutRect) {
+      const arrival = Math.max(parkedAt + 100, aboutRect.y - height * 0.48);
+      const prepare = Math.max(parkedAt + 35, Math.min(arrival - height * 0.27, aboutRect.top - height * 0.52));
+      add(prepare, "helix", point(aboutRect, prepare, unit(aboutRect) * 0.82), {
+        angle: [0.5, 1.35, -0.16],
+      });
+      add(arrival, "resolved", point(aboutRect, arrival, unit(aboutRect) * 1.1), {
+        angle: [0.14, -0.52, -0.04],
+      });
+      const hold = Math.max(arrival + 60, aboutRect.bottom - height * 0.1);
+      add(hold, "resolved", point(aboutRect, hold, unit(aboutRect) * 1.1));
+      parkedAt = hold + height * 0.17;
+      add(parkedAt, "spine", hiddenDock, { transit: true });
+    }
+
+    if (endRect) {
+      const finale = Math.max(parkedAt + 100, endRect.y - height * 0.56);
+      const prepare = Math.max(parkedAt + 35, finale - height * 0.34);
+      add(prepare, "exploded", point(endRect, prepare, unit(endRect) * 0.88), {
+        angle: [0.3, 0.7, -0.14],
+      });
+      add(finale, "resolved", point(endRect, finale, unit(endRect) * 1.08));
+      const contact = documentRect(document.querySelector("#contato"));
+      const footer = documentRect(document.querySelector(".site-footer"));
+      const finish = Math.max(finale + 1, (footer?.bottom ?? contact?.bottom ?? endRect.bottom) - height);
+      add(finish, "resolved", point(endRect, finish, unit(endRect) * 1.08));
+    }
+    keys.sort((a, b) => a.at - b.at);
+    // Responsive layouts can collapse two destinations onto the same pixel.
+    // Keep the last authored state there, avoiding zero-length transitions.
+    keys = keys.filter((key, i) => i === keys.length - 1 || keys[i + 1].at !== key.at);
+  }
+
+  function state(scrollY, assemblyProgress = 1, reducedMotion = false) {
+    if (!keys.length) measure();
+    const y = Math.max(0, finite(scrollY));
+    let projectIndex = 0;
+    chapterMarks.forEach((mark, i) => { if (y >= mark) projectIndex = i; });
+    const chapterStart = chapterMarks[projectIndex] ?? 0;
+    const chapterStop = chapterMarks[projectIndex + 1] ?? chapterEnd;
+    const chapterProgress = clamp((y - chapterStart) / Math.max(1, chapterStop - chapterStart));
     let index = 0;
-    while (index < keys.length - 2 && scrollY >= keys[index + 1].at) index++;
-    const a = keys[index],
-      b = keys[index + 1] || a;
-    const raw = clamp((scrollY - a.at) / Math.max(1, b.at - a.at));
+    while (index < keys.length - 2 && y >= keys[index + 1].at) index += 1;
+    const a = keys[index];
+    const b = keys[index + 1] || a;
+    const raw = clamp((y - a.at) / Math.max(1, b.at - a.at));
     const p = smooth(raw);
-    const source = a.live ? a.live() : a.bounds;
-    const target = b.live ? b.live() : b.bounds;
-    const ratio = mix(source.ratio || a.ratio, target.ratio || b.ratio, p);
+    // Read the sticky target once, shared by the two adjacent keyframes.
+    const live = a.live || b.live ? screenBounds() : null;
+    const source = a.live ? live : a.bounds;
+    const target = b.live ? live : b.bounds;
+    const ratio = Math.max(0.1, mix(source.ratio || a.ratio, target.ratio || b.ratio, p));
     const shape = {
-      mode: "journey",
-      fromPose: a.pose,
-      toPose: b.pose,
-      morph: p,
-      unitScale: mix(source.scale, target.scale, p),
-      frameAspect: ratio,
-      crossSection: mix(a.cross, b.cross, p),
-      rotation: a.angle.map((value, i) => mix(value, b.angle[i], p)),
+      mode: "journey", fromPose: a.pose, toPose: b.pose, morph: p,
+      unitScale: Math.max(0.01, mix(source.scale, target.scale, p)),
+      frameAspect: ratio, crossSection: mix(a.cross, b.cross, p),
+      rotation: a.angle.map((angle, i) => mix(angle, b.angle[i], p)),
       bounds: {
-        x:
-          mix(source.x, target.x, p) +
-          Math.sin(raw * Math.PI) * w * (b.arc || 0),
-        y: mix(source.y, target.y, p),
-        width: w,
-        height: h,
+        x: mix(source.x, target.x, p) + Math.sin(raw * Math.PI) * width * (b.arc || 0),
+        y: mix(source.y, target.y, p), width, height,
       },
-      active: true,
-      opacity: 1,
-      reducedMotion: false,
+      opacity: a.transit && b.transit ? 0 : a.transit
+        ? smooth(clamp((raw - 0.72) / 0.28)) : b.transit
+          ? 1 - smooth(clamp(raw / 0.28)) : 1,
+      reducedMotion: Boolean(reducedMotion), active: !reducedMotion,
       pointerStrength: a.pose === "resolved" && b.pose === "resolved" ? 1 : 0,
-      score: index,
+      score: index, projectIndex, chapterProgress,
     };
     if (a.identity && b.identity) {
       shape.fromPose = "exploded";
       shape.toPose = "resolved";
-      shape.morph = assemblyProgress;
+      shape.morph = clamp(finite(assemblyProgress, 1));
     } else if (a.identity && assemblyProgress < 0.5) {
       shape.fromPose = "exploded";
     }
-    // Beyond the original ending, the signature exits with its document position.
-    shape.bounds.y -= Math.max(0, scrollY - keys.at(-1).at);
-    // Include the widest formation and its shadow. Skip GPU work entirely when
-    // this envelope is outside the viewport, including short mobile openings.
+    shape.bounds.y -= Math.max(0, y - keys.at(-1).at);
+    if (catalogQuietRange && y >= catalogQuietRange.start && y <= catalogQuietRange.end) {
+      shape.opacity = 0;
+    }
     const radius = shape.unitScale * Math.max(4.8, 3.06 / ratio + 1);
-    shape.active = shape.bounds.y + radius > 0 && shape.bounds.y - radius < h;
+    shape.active = !reducedMotion && shape.opacity > 0 &&
+      shape.bounds.y + radius > 0 && shape.bounds.y - radius < height;
     if (!shape.active) shape.opacity = 0;
     return shape;
   }
+
   return {
-    measure,
-    state,
-    get size() {
-      return { width: w, height: h };
-    },
+    measure, state,
+    get size() { return { width, height }; },
   };
 }

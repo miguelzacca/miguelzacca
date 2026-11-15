@@ -1,0 +1,51 @@
+{
+  "id": "prado",
+  "name": "Prado",
+  "category": "Exploração de interface / Finanças",
+  "summary": "A paisagem abre espaço para um financeiro demonstrado por mudanças de estado.",
+  "url": "https://universedigital.com.br/portfolio/prado/",
+  "image": "assets/projects/prado-cover.png",
+  "imageAlt": "Abertura do estudo Prado com paisagem, tipografia e interface financeira.",
+  "color": "#a9d39b",
+  "kind": "study",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "highlights": [
+    "Paisagem em camadas",
+    "Interface demonstrativa",
+    "Estados de produto"
+  ],
+  "sections": [
+    {
+      "title": "O produto aparece na paisagem.",
+      "body": "Céu, painel e colinas formam planos diferentes. A rolagem abre o primeiro plano e revela a interface, mantendo o financeiro como assunto da composição."
+    },
+    {
+      "title": "A promessa ganha um estado.",
+      "body": "Um recebimento altera as métricas; uma conta muda para paga. As demonstrações mostram o que muda na rotina, com microcopy e cores funcionais acompanhando a ação."
+    },
+    {
+      "title": "Exploração de interface.",
+      "body": "O painel, os valores, os depoimentos e o formulário são demonstrativos. A página do acervo não apresenta esses números como resultado comercial nem oferece uma conta financeira real."
+    }
+  ],
+  "metrics": [],
+  "gallery": [
+    {
+      "src": "assets/projects/prado-cover.png",
+      "alt": "Hero da exploração Prado com paisagem e painel financeiro.",
+      "caption": "O app surge entre os planos da paisagem.",
+      "layout": "screen"
+    },
+    {
+      "src": "assets/projects/prado-interaction.png",
+      "alt": "Demonstração de mudança de estado na interface Prado.",
+      "caption": "Os estados da interface explicam a operação financeira demonstrativa.",
+      "layout": "screen"
+    }
+  ],
+  "order": 7
+}

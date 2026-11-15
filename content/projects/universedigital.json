@@ -1,0 +1,52 @@
+{
+  "id": "universedigital",
+  "name": "Universe Digital",
+  "category": "Site institucional / Serviços digitais",
+  "summary": "Serviços, projetos e diagnóstico em uma apresentação do estúdio.",
+  "url": "https://universedigital.com.br/",
+  "image": "assets/projects/universedigital-cover.png",
+  "imageAlt": "Página inicial da Universe Digital com mãos em gravura e a oferta de criação de sites.",
+  "color": "#a78bfa",
+  "kind": "website",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Canvas"
+  ],
+  "highlights": [
+    "Direção visual e motion",
+    "Portfólio filtrável",
+    "Diagnóstico no navegador"
+  ],
+  "sections": [
+    {
+      "title": "Da apresentação ao contato.",
+      "body": "A página reúne criação de sites, landing pages e sistemas sob medida. A navegação aproxima os serviços de exemplos de interface e de projetos que podem ser explorados."
+    },
+    {
+      "title": "Matéria e interface.",
+      "body": "Mãos em gravura e ferramentas visuais abrem a composição. Preto, creme e acentos de lilás mantém a oferta legível; as imagens de projeto e os pequenos estudos de interface dão conteúdo à apresentação."
+    },
+    {
+      "title": "Escolher o próximo passo.",
+      "body": "O portfólio combina filtros e carregamento progressivo de cards. O diagnóstico prepara um texto no navegador e permite revisá-lo antes de concluir o envio pelo canal escolhido, sem simular uma mensagem já enviada."
+    }
+  ],
+  "metrics": [],
+  "gallery": [
+    {
+      "src": "assets/projects/universedigital-cover.png",
+      "alt": "Hero da Universe Digital com a oferta e os canais de navegação.",
+      "caption": "A abertura apresenta a oferta, com a gravura como elemento visual.",
+      "layout": "screen"
+    },
+    {
+      "src": "assets/projects/universedigital-services.png",
+      "alt": "Seção de serviços da Universe Digital.",
+      "caption": "Exemplos de interface aproximam o serviço de uma entrega concreta.",
+      "layout": "screen"
+    }
+  ],
+  "order": 2
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { landingMarkdown, renderSeo, structuredData, syncSeo } from "./seo.mjs";
 import { seoResponse, seoRoutes } from "./seo-routes.mjs";
 
@@ -54,7 +54,8 @@ test("all public contact links appear in every agent representation", async () =
     assert.match(text, /ex-hacker/);
   }
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 2);
+  const projects = (await readdir("content/projects")).filter(name => name.endsWith(".json"));
+  assert.equal((sitemap.match(/<loc>/g) || []).length, projects.length + 2);
   assert.match(sitemap, /<loc>https:\/\/miguelzacca\.dev\/links\/<\/loc>/);
   for (const name of ["index.md", "llms.txt", "llms-full.txt", "README.md"]) {
     assert.match(await readFile(`dist/${name}`, "utf8"), /https:\/\/miguelzacca\.dev\/links\//);

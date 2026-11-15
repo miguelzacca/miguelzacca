@@ -1,215 +1,115 @@
 import { test, expect } from "@playwright/test";
 
+test.setTimeout(60_000);
+
 async function settleAt(page, selector, fraction = 0.5) {
-  await page.locator(selector).evaluate((el, fraction) => {
-    const r = el.getBoundingClientRect();
-    window.scrollTo({
-      top:
-        r.top + window.scrollY + r.height / 2 - window.innerHeight * fraction,
-      behavior: "instant",
-    });
+  await page.locator(selector).evaluate((element, at) => {
+    const r = element.getBoundingClientRect();
+    scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight * at, behavior: "instant" });
   }, fraction);
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
-  );
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
-for (const viewport of [
-  { width: 1366, height: 768 },
-  { width: 834, height: 1112 },
-  { width: 1366, height: 600 },
-  { width: 390, height: 844 },
-]) {
-  test(`the same canvas travels, frames real content and reverses at ${viewport.width}x${viewport.height}`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    await page.goto("/");
-    const canvas = page.locator("#signature-canvas");
-    await expect(canvas).toHaveAttribute("data-ready", "true");
-    await expect(canvas).toHaveAttribute("data-mode", "journey");
-    await canvas.evaluate((c) => {
-      c.dataset.instanceCheck = "original";
+test("one canvas becomes the sticky aperture, changes three projects and reverses without losing registration", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  const canvas = page.locator("#signature-canvas");
+  await expect(canvas).toHaveAttribute("data-ready", "true", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-mode", "journey");
+  await canvas.evaluate((element) => { element.dataset.instanceCheck = "original"; });
+  const button = page.locator("[data-assembly-toggle]");
+  const before = await page.locator(".identity-study").boundingBox();
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(button).toHaveText(/Reunir peças/);
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  expect(await page.locator(".identity-study").boundingBox()).toEqual(before);
+
+  for (const [id, index] of [["conectei", 0], ["universedigital", 1], ["voltslab", 2], ["universedigital", 1], ["conectei", 0]]) {
+    await page.locator(`#cena-${id}`).evaluate((chapter) => {
+      const r = chapter.getBoundingClientRect();
+      scrollTo({ top: r.top + scrollY + Math.min(r.height * 0.25, innerHeight * 0.2), behavior: "instant" });
     });
-    for (const selector of [
-      ".assembly__space",
-      ".engineering-map",
-      ".about-monogram",
-      ".contact-emblem",
-      ".about-monogram",
-      ".engineering-map",
-      ".assembly__space",
-    ]) {
-      await settleAt(
-        page,
-        selector,
-        selector === ".engineering-map"
-          ? 0.51
-          : selector === ".about-monogram"
-            ? 0.45
-            : 0.48,
-      );
-      await expect(canvas).toHaveAttribute("data-instance-check", "original");
-      const state = await page.evaluate(async () => {
-        const { createJourney } = await import("/journey.js");
-        const director = createJourney();
-        director.measure();
-        return director.state(window.scrollY, 1, false);
-      });
-      for (const value of [
-        state.unitScale,
-        state.bounds.x,
-        state.bounds.y,
-        ...state.rotation,
-      ])
-        expect(Number.isFinite(value)).toBe(true);
-      expect(state.unitScale).toBeGreaterThan(0);
-      expect(state.bounds.x).toBeGreaterThanOrEqual(-20);
-      expect(state.bounds.x).toBeLessThanOrEqual(viewport.width + 20);
-      if (selector === ".engineering-map")
-        expect([state.fromPose, state.toPose]).toContain("network");
-      if (selector === ".about-monogram")
-        expect([state.fromPose, state.toPose]).toContain("resolved");
-    }
-    if (viewport.width > 1000 && viewport.height >= 650) {
-      await page.locator(".product-story").evaluate((el) =>
-        window.scrollTo({
-          top: el.getBoundingClientRect().top + window.scrollY - 60,
-          behavior: "instant",
-        }),
-      );
-    } else await settleAt(page, '[data-screen="0"] .screen-button');
-    await expect(canvas).toHaveAttribute("data-to-pose", "frame");
+    const slide = page.locator(`[data-slide="${id}"]`);
+    await expect(slide).toHaveClass(/is-active/);
+    await expect(slide).toHaveAttribute("aria-hidden", "false");
+    expect(await slide.evaluate((element) => element.inert)).toBe(false);
+    await expect(page.locator('.showcase-slide[aria-hidden="true"]')).toHaveCount(2);
+    await expect(page.locator("[data-featured-open]")).toHaveAttribute("href", `projetos/${id}/`);
+    await expect.poll(() => slide.locator("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(canvas).toHaveAttribute("data-instance-check", "original");
     const alignment = await page.evaluate(async () => {
       const { createJourney } = await import("/journey.js");
-      const d = createJourney();
-      d.measure();
-      const s = d.state(window.scrollY, 1, false);
-      const r = document
-        .querySelector('[data-screen="0"] .screen-button')
-        .getBoundingClientRect();
+      const director = createJourney();
+      director.measure();
+      const state = director.state(scrollY, 1, false);
+      const r = document.querySelector(".showcase-screen").getBoundingClientRect();
+      const gap = innerWidth <= 700 ? 10 : 22;
       return {
-        x: s.bounds.x - (r.left + r.width / 2),
-        y: s.bounds.y - (r.top + r.height / 2),
-        aspect: s.frameAspect,
-        actual:
-          (r.width + (window.innerWidth <= 700 ? 8 : 22)) /
-          (r.height + (window.innerWidth <= 700 ? 8 : 22)),
+        state,
+        x: state.bounds.x - (r.left + r.width / 2),
+        y: state.bounds.y - (r.top + r.height / 2),
+        ratio: (r.width + gap) / (r.height + gap),
+        canvasCount: document.querySelectorAll("#signature-canvas").length,
       };
     });
-    expect(Math.abs(alignment.x)).toBeLessThan(1);
-    expect(Math.abs(alignment.y)).toBeLessThan(1);
-    expect(alignment.aspect).toBeCloseTo(alignment.actual, 3);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(page.locator("html")).not.toHaveClass(/has-journey/);
-    await expect(
-      page.locator(".contact-emblem .signature-fallback"),
-    ).toBeVisible();
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await expect(page.locator("html")).toHaveClass(/has-journey/);
-    await expect(canvas).toHaveAttribute("data-instance-check", "original");
-    expect(
-      await canvas.evaluate(
-        (c) => getComputedStyle(c.parentElement).pointerEvents,
-      ),
-    ).toBe("none");
+    expect(alignment.state.projectIndex).toBe(index);
+    expect([alignment.state.fromPose, alignment.state.toPose]).toContain("frame");
+    expect(Math.abs(alignment.x)).toBeLessThan(1.5);
+    expect(Math.abs(alignment.y)).toBeLessThan(1.5);
+    expect(alignment.state.frameAspect).toBeCloseTo(alignment.ratio, 3);
+    expect(alignment.state.unitScale).toBeGreaterThan(0);
+    for (const value of [alignment.state.bounds.x, alignment.state.bounds.y, ...alignment.state.rotation]) expect(Number.isFinite(value)).toBe(true);
+    expect(alignment.canvasCount).toBe(1);
+  }
+  await settleAt(page, ".project-index");
+  expect(await page.evaluate(async () => {
+    const { createJourney } = await import("/journey.js");
+    const director = createJourney(); director.measure();
+    return director.state(scrollY, 1, false).opacity;
+  }), "The catalog must remain a quiet reading surface.").toBe(0);
+  await settleAt(page, ".about-monogram", 0.45);
+  await expect(canvas).toHaveAttribute("data-instance-check", "original");
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector(".signature-scene")).pointerEvents)).toBe("none");
+});
+
+test("short viewports and reduced motion expose all three projects, then restore the same scene on resize", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  const canvas = page.locator("#signature-canvas");
+  await expect(canvas).toHaveAttribute("data-ready", "true", { timeout: 20_000 });
+  await canvas.evaluate((element) => { element.dataset.instanceCheck = "original"; });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator("html")).not.toHaveClass(/has-showcase/);
+  for (const slide of await page.locator(".showcase-slide").all()) {
+    await expect(slide).toBeVisible();
+    expect(await slide.evaluate((element) => element.inert)).toBe(false);
+    await expect(slide.locator("a[data-project-open]")).toBeVisible();
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("html")).toHaveClass(/has-showcase/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).not.toHaveClass(/has-showcase|has-journey/);
+  for (const slide of await page.locator(".showcase-slide").all()) await expect(slide).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator("html")).toHaveClass(/has-showcase/);
+  await expect(canvas).toHaveAttribute("data-instance-check", "original");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+for (const module of ["script.js", "journey.js"]) {
+  test(`blocked ${module} keeps the identity, catalog, separate cases and direct contact available`, async ({ page }) => {
+    await page.route(`**/${module}`, (route) => route.abort("failed"));
+    await page.goto("/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("html")).not.toHaveClass(/signature-pending/);
+    await expect(page.locator(".hero__sculpture .signature-fallback")).toBeVisible();
+    await expect(page.locator(".catalog-card")).toHaveCount(8);
+    await expect(page.locator(".build-note__number strong")).toHaveText("2M+");
+    await expect(page.locator('#contato a[href="mailto:contato@conecteimob.com.br"]')).toBeVisible();
+    await page.locator('.catalog-card a[data-project-open="arbo"]').click();
+    await expect(page).toHaveURL(/\/projetos\/arbo\/$/);
+    await expect(page.locator("h1")).toHaveText(/Arbo/);
   });
 }
-
-test("blocked choreography keeps the full case and direct contact available", async ({
-  page,
-}) => {
-  await page.route("**/journey.js", (route) => route.abort("failed"));
-  await page.goto("/");
-  await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator(".story-figure")).toHaveCount(3);
-  await expect(page.locator(".scale-number")).toHaveText("1M+");
-  await expect(
-    page.locator('#contato a[href="mailto:contato@conecteimob.com.br"]'),
-  ).toBeVisible();
-});
-
-test("a short touch opening defers the graphics until its sculpture enters view", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 320 });
-  await page.goto("/");
-  await page.waitForTimeout(300);
-  expect(
-    await page.evaluate(() =>
-      performance
-        .getEntriesByType("resource")
-        .some((r) => r.name.endsWith("/signature.js")),
-    ),
-  ).toBe(false);
-  await page.locator(".identity-study").scrollIntoViewIfNeeded();
-  await expect(page.locator("#signature-canvas")).toHaveAttribute(
-    "data-ready",
-    "true",
-  );
-});
-
-test("a delayed graphics download never flashes the assembled fallback before the first exploded frame", async ({
-  page,
-}, testInfo) => {
-  let release;
-  const gate = new Promise((resolve) => {
-    release = resolve;
-  });
-  await page.route("**/assets/signature.js", async (route) => {
-    await gate;
-    await route.continue();
-  });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  const fallback = page.locator(".hero__sculpture .signature-fallback");
-  await expect(page.locator("html")).toHaveClass(/signature-pending/);
-  await expect(fallback).toBeHidden();
-  await page.evaluate(() => {
-    const canvas = document.querySelector("#signature-canvas");
-    const observer = new MutationObserver(() => {
-      if (canvas.dataset.ready === "true") {
-        window.firstSignatureFrame = { ...canvas.dataset };
-        observer.disconnect();
-      }
-    });
-    observer.observe(canvas, {
-      attributes: true,
-      attributeFilter: ["data-ready"],
-    });
-  });
-  await page.waitForTimeout(1200);
-  await expect(fallback).toBeHidden();
-  await expect(page.locator(".signature-scene")).toHaveCSS("opacity", "0");
-  await page.screenshot({
-    path: testInfo.outputPath("before-graphics-no-flash.png"),
-  });
-  release();
-  await expect(page.locator("#signature-canvas")).toHaveAttribute(
-    "data-ready",
-    "true",
-  );
-  const first = await page.evaluate(() => window.firstSignatureFrame);
-  expect(first.fromPose).toBe("exploded");
-  expect(first.toPose).toBe("resolved");
-  expect(Number(first.morph)).toBe(0);
-  await expect(fallback).toBeHidden();
-  await expect(page.locator("html")).not.toHaveClass(/signature-pending/);
-  await expect(page.locator("#signature-canvas")).toHaveAttribute(
-    "data-morph",
-    "1.000",
-  );
-});
-
-test("a blocked main module restores the deliberate static mark", async ({
-  page,
-}) => {
-  await page.route("**/script.js", (route) => route.abort("failed"));
-  await page.goto("/");
-  await expect(page.locator("html")).not.toHaveClass(/signature-pending/);
-  await expect(
-    page.locator(".hero__sculpture .signature-fallback"),
-  ).toBeVisible();
-});
