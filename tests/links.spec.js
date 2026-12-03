@@ -11,6 +11,7 @@ const destinations = [
   ["Gislaine Duarte", "https://gislaineduarte.com.br/"],
   ["Obsidion LAB", "https://obsidion.com.br/"],
   ["Jorge Zacca", "https://jorgezacca.com.br/"],
+  ["Arquivo Imobiliário", "https://www.arquivoimobiliario.com.br/"],
   ["GitHub", "https://github.com/miguelzacca"],
   ["Instagram pessoal", "https://www.instagram.com/mz_miguelzacca/"],
   ["Instagram Conectei", "https://www.instagram.com/conectei.imob/"],
@@ -189,7 +190,7 @@ test.describe("public links directory", () => {
     expect(errors).toEqual([]);
   });
 
-  test("without JavaScript all thirteen destinations and disclosures remain readable", async ({
+  test("without JavaScript all destinations and disclosures remain readable", async ({
     browser,
     baseURL,
   }) => {
