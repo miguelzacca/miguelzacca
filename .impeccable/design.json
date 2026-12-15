@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T03:38:19Z",
+  "title": "Design System: Miguel Zacca",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f8f8f5",
+        "tonalRamp": [
+          "oklch(15% 0.0008 106.5)",
+          "oklch(26% 0.0015 106.5)",
+          "oklch(38% 0.0022 106.5)",
+          "oklch(50% 0.0029 106.5)",
+          "oklch(62% 0.0036 106.5)",
+          "oklch(74% 0.0027 106.5)",
+          "oklch(85% 0.0015 106.5)",
+          "oklch(95% 0.0005 106.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#191916",
+        "tonalRamp": [
+          "oklch(15% 0.0011 106.9)",
+          "oklch(26% 0.0021 106.9)",
+          "oklch(38% 0.0032 106.9)",
+          "oklch(50% 0.0043 106.9)",
+          "oklch(62% 0.0053 106.9)",
+          "oklch(74% 0.0039 106.9)",
+          "oklch(85% 0.0021 106.9)",
+          "oklch(95% 0.0007 106.9)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Laranja",
+        "canonical": "#ff471c",
+        "tonalRamp": [
+          "oklch(15% 0.0429 33.7)",
+          "oklch(26% 0.0836 33.7)",
+          "oklch(38% 0.1243 33.7)",
+          "oklch(50% 0.1672 33.7)",
+          "oklch(62% 0.2079 33.7)",
+          "oklch(74% 0.1536 33.7)",
+          "oklch(85% 0.0836 33.7)",
+          "oklch(95% 0.0271 33.7)"
+        ]
+      },
+      "gray": {
+        "role": "neutral",
+        "displayName": "Texto secundário",
+        "canonical": "#525250",
+        "tonalRamp": [
+          "oklch(15% 0.0006 106.5)",
+          "oklch(26% 0.0012 106.5)",
+          "oklch(38% 0.0018 106.5)",
+          "oklch(50% 0.0024 106.5)",
+          "oklch(62% 0.0030 106.5)",
+          "oklch(74% 0.0022 106.5)",
+          "oklch(85% 0.0012 106.5)",
+          "oklch(95% 0.0004 106.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#cfceca",
+        "tonalRamp": [
+          "oklch(15% 0.0011 95.1)",
+          "oklch(26% 0.0021 95.1)",
+          "oklch(38% 0.0031 95.1)",
+          "oklch(50% 0.0041 95.1)",
+          "oklch(62% 0.0051 95.1)",
+          "oklch(74% 0.0038 95.1)",
+          "oklch(85% 0.0021 95.1)",
+          "oklch(95% 0.0007 95.1)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(50% 0.0000 0.0)",
+          "oklch(62% 0.0000 0.0)",
+          "oklch(74% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Tinta sob o ponteiro",
+        "canonical": "#393932",
+        "tonalRamp": [
+          "oklch(15% 0.0023 107.0)",
+          "oklch(26% 0.0044 107.0)",
+          "oklch(38% 0.0065 107.0)",
+          "oklch(50% 0.0088 107.0)",
+          "oklch(62% 0.0109 107.0)",
+          "oklch(74% 0.0081 107.0)",
+          "oklch(85% 0.0044 107.0)",
+          "oklch(95% 0.0014 107.0)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Foco",
+        "canonical": "#b43512",
+        "tonalRamp": [
+          "oklch(15% 0.0321 35.1)",
+          "oklch(26% 0.0626 35.1)",
+          "oklch(38% 0.0930 35.1)",
+          "oklch(50% 0.1252 35.1)",
+          "oklch(62% 0.1556 35.1)",
+          "oklch(74% 0.1150 35.1)",
+          "oklch(85% 0.0626 35.1)",
+          "oklch(95% 0.0203 35.1)"
+        ]
+      },
+      "about": {
+        "role": "neutral",
+        "displayName": "Fundo da biografia",
+        "canonical": "#ecece7",
+        "tonalRamp": [
+          "oklch(15% 0.0013 106.5)",
+          "oklch(26% 0.0025 106.5)",
+          "oklch(38% 0.0037 106.5)",
+          "oklch(50% 0.0049 106.5)",
+          "oklch(62% 0.0061 106.5)",
+          "oklch(74% 0.0045 106.5)",
+          "oklch(85% 0.0025 106.5)",
+          "oklch(95% 0.0008 106.5)"
+        ]
+      },
+      "archive": {
+        "role": "neutral",
+        "displayName": "Fundo do guia",
+        "canonical": "#eeeee9",
+        "tonalRamp": [
+          "oklch(15% 0.0013 106.5)",
+          "oklch(26% 0.0025 106.5)",
+          "oklch(38% 0.0037 106.5)",
+          "oklch(50% 0.0049 106.5)",
+          "oklch(62% 0.0061 106.5)",
+          "oklch(74% 0.0045 106.5)",
+          "oklch(85% 0.0025 106.5)",
+          "oklch(95% 0.0008 106.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Nome",
+        "purpose": "Nome e sobrenome em duas linhas na capa."
+      },
+      "headline": {
+        "displayName": "Seção",
+        "purpose": "Empresas, biografia e contato."
+      },
+      "title": {
+        "displayName": "Empresa",
+        "purpose": "Nome de cada negócio na lista."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Descrição das empresas e parágrafos da biografia."
+      },
+      "label": {
+        "displayName": "Ação",
+        "purpose": "Navegação e ações principais e secundárias."
+      }
+    },
+    "shadows": [
+      {
+        "name": "screens",
+        "value": "0 2px 1px #887f73, 0 16px 55px #3e352d40",
+        "purpose": "Telas de computador e celular da Conectei."
+      },
+      {
+        "name": "dialog",
+        "value": "0 24px 90px #15120f37",
+        "purpose": "Menu móvel e diálogo do guia."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.18,.82,.24,1)",
+        "purpose": "Curva das entradas e dos controles."
+      },
+      {
+        "name": "title-in",
+        "value": ".82s",
+        "purpose": "Entrada das linhas do nome, com intervalo de 85ms."
+      },
+      {
+        "name": "unfold",
+        "value": "1.18s",
+        "purpose": "Entrada do anel na capa."
+      },
+      {
+        "name": "intro",
+        "value": "1700ms",
+        "purpose": "Abertura das lâminas na primeira exibição da capa no topo da página."
+      },
+      {
+        "name": "rise",
+        "value": ".28s",
+        "purpose": "Abertura do diálogo do guia."
+      },
+      {
+        "name": "drop",
+        "value": ".29s",
+        "purpose": "Abertura do menu móvel."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-width-compact",
+        "value": "23rem"
+      },
+      {
+        "name": "max-width-mobile",
+        "value": "50rem"
+      },
+      {
+        "name": "max-width-tablet",
+        "value": "65rem"
+      },
+      {
+        "name": "max-height-identity",
+        "value": "40rem"
+      }
+    ],
+    "focusRing": {
+      "outline": "3px solid #b43512",
+      "outlineOffset": "4px"
+    },
+    "backdropFilter": {
+      "mast": "blur(18px)",
+      "background": "rgb(248 248 245 / .88)",
+      "condition": "Quando há suporte, sem preferência por transparência reduzida ou contraste aumentado."
+    }
+  },
+  "components": [
+    {
+      "name": "Navegação principal",
+      "kind": "nav",
+      "refersTo": "main-nav",
+      "description": "O ponto laranja acompanha a seção atual.",
+      "html": "<nav class=\"ds-main-nav\" aria-label=\"Navegação principal\"><a href=\"#inicio\" aria-current=\"location\">Início</a><a href=\"#empresas\">Empresas</a><a href=\"#sobre\">Sobre</a><a href=\"/links/\">Links<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></nav>",
+      "css": ".ds-main-nav{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-main-nav{display:flex;flex-wrap:wrap;gap:clamp(1.8rem,3.1vw,4rem);padding-inline-start:.84rem}.ds-main-nav a{display:inline-flex;align-items:center;gap:.48em;min-height:2.75rem;font-size:1rem;font-weight:520;color:var(--ink,#191916);text-decoration:none;touch-action:manipulation;gap:.22rem;position:relative}.ds-main-nav a::before{content:\"\";position:absolute;left:-.84rem;width:.44rem;height:.44rem;background:var(--accent,#ff471c);border-radius:50%;transform:scale(0);transition:transform .24s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-main-nav [aria-current]::before{transform:scale(1)}.ds-main-nav svg{flex-shrink:0;width:1em;height:1em;transition:transform .35s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-main-nav a:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-main-nav a:hover::before{transform:scale(1)}}.ds-main-nav a:active{color:var(--ink,#191916)}@media(prefers-reduced-motion:reduce){.ds-main-nav a,.ds-main-nav a svg,.ds-main-nav a span,.ds-main-nav a::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Ação principal",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Usada para conhecer a Conectei e iniciar uma conversa.",
+      "html": "<a class=\"ds-pill\" href=\"https://conecteimob.com.br\">Conhecer a Conectei<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-pill{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-pill{display:inline-flex;align-items:center;gap:.48em;min-height:2.75rem;font-size:1rem;font-weight:520;color:var(--ink,#191916);text-decoration:none;touch-action:manipulation;background:var(--ink,#191916);color:white;border-radius:5rem;min-height:3.35rem;justify-content:center;gap:1em;padding:.8em 1.42em;transition:background-color .2s,color .2s,transform .24s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-pill svg{flex-shrink:0;width:1.15em;height:1.15em;transition:transform .35s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-pill:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-pill:hover{background:#393932}.ds-pill:hover svg{transform:translate(2px,-2px)}}.ds-pill:active{transform:scale(.965)}@media(prefers-reduced-motion:reduce){.ds-pill,.ds-pill svg,.ds-pill span,.ds-pill::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Ação secundária",
+      "kind": "custom",
+      "refersTo": "line-link",
+      "description": "O sublinhado acompanha links de apoio junto à ação principal.",
+      "html": "<a class=\"ds-line-link\" href=\"https://github.com/miguelzacca/miguelzacca#engenharia-do-produto\">Por dentro do produto<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-line-link{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-line-link{display:inline-flex;align-items:center;gap:.48em;min-height:2.75rem;font-size:1rem;font-weight:520;color:var(--ink,#191916);text-decoration:none;touch-action:manipulation;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.ds-line-link svg{flex-shrink:0;width:1em;height:1em;transition:transform .35s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-line-link:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-line-link:hover{text-decoration-color:var(--accent,#ff471c)}.ds-line-link:hover svg{transform:translate(2px,-2px)}}.ds-line-link:active{color:var(--ink,#191916)}@media(prefers-reduced-motion:reduce){.ds-line-link,.ds-line-link svg,.ds-line-link span,.ds-line-link::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Conhecer empresas",
+      "kind": "custom",
+      "refersTo": "explore-icon",
+      "description": "A seta circular na capa leva à seção de empresas.",
+      "html": "<a class=\"ds-explore-icon\" href=\"#empresas\"><span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 2v19M3 12l9 9 9-9\"/></svg></span>Conhecer empresas</a>",
+      "css": ".ds-explore-icon{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-explore-icon{display:inline-flex;gap:.88rem;align-items:center;font-size:clamp(1rem,1.2vw,1.25rem);font-weight:550;color:var(--ink,#191916);text-decoration:none}.ds-explore-icon span{display:grid;place-items:center;background:var(--accent,#ff471c);border-radius:50%;width:3.15rem;height:3.15rem;transition:transform .3s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-explore-icon svg{flex-shrink:0;width:1.38rem;height:1.38rem;transition:transform .35s var(--ease,cubic-bezier(.18,.82,.24,1))}@media(max-width:50rem){.ds-explore-icon{font-size:1rem;gap:.7rem}.ds-explore-icon span{width:2.75rem;height:2.75rem}}.ds-explore-icon:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-explore-icon:hover span{transform:scale(1.09)}.ds-explore-icon:hover svg{transform:translateY(3px)}}.ds-explore-icon:active span{transform:scale(.965)}@media(prefers-reduced-motion:reduce){.ds-explore-icon,.ds-explore-icon svg,.ds-explore-icon span,.ds-explore-icon::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Rotação da escultura",
+      "kind": "input",
+      "refersTo": "spin",
+      "description": "A régua permite ajustar o ângulo do anel com o teclado ou o ponteiro.",
+      "html": "<label class=\"ds-dial\">Arraste para girar<input class=\"ds-spin\" type=\"range\" min=\"-180\" max=\"180\" value=\"0\" aria-label=\"Rotação da escultura em graus\"></label>",
+      "css": ".ds-spin{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-dial{display:inline-flex;align-items:center;gap:1.1rem;color:var(--gray,#525250);font:.96rem \"Inter Tight\",sans-serif}.ds-spin{margin:0;appearance:none;background:linear-gradient(90deg,var(--line,#cfceca) 1px,transparent 1px) center/6px 14px repeat-x;width:10.6rem;height:44px;cursor:ew-resize;accent-color:var(--accent,#ff471c)}.ds-spin::-webkit-slider-thumb{appearance:none;width:3px;height:26px;background:var(--accent,#ff471c);border-radius:2px}.ds-spin::-moz-range-thumb{width:3px;height:26px;background:var(--accent,#ff471c);border:none}@media(max-width:50rem){.ds-dial{gap:.8rem;font-size:.89rem}.ds-spin{width:28vw}}.ds-spin:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-spin:hover{cursor:ew-resize}}.ds-spin:active{cursor:ew-resize}@media(prefers-reduced-motion:reduce){.ds-spin,.ds-spin svg,.ds-spin span,.ds-spin::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Reiniciar rotação",
+      "kind": "button",
+      "refersTo": "reset",
+      "description": "O botão ao lado da régua retorna a escultura à posição inicial.",
+      "html": "<button type=\"button\" class=\"ds-reset\" aria-label=\"Voltar à posição inicial da escultura\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 3v6h6M3 9a9 9 0 1 1 .8 8\"/></svg></button>",
+      "css": ".ds-reset{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-reset{display:grid;place-items:center;min-height:44px;min-width:44px;font-size:1rem;border:1px solid var(--line,#cfceca);border-radius:50%;background:none;padding:0;color:var(--ink,#191916);cursor:pointer}.ds-reset svg{flex-shrink:0;width:1.2rem;height:1.2rem;transition:transform .4s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-reset:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-reset:hover svg{transform:rotate(-50deg)}}.ds-reset:active{transform:scale(.965)}@media(prefers-reduced-motion:reduce){.ds-reset,.ds-reset svg,.ds-reset span,.ds-reset::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Linha do diretório",
+      "kind": "custom",
+      "refersTo": "link-item",
+      "description": "A descrição passa para baixo do nome em telas menores.",
+      "html": "<a class=\"ds-link-item\" href=\"https://github.com/miguelzacca\"><strong>GitHub</strong><span>Documentação da Conectei</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-link-item{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-link-item{display:flex;align-items:center;text-decoration:none;gap:.85rem;min-height:4.75rem;font-size:clamp(1.1rem,1.5vw,1.45rem);letter-spacing:-.015em;color:var(--ink,#191916);padding-block:1rem;border-bottom:1px solid var(--line,#cfceca)}.ds-link-item span{margin-left:auto;font-size:1rem;letter-spacing:0;color:var(--gray,#525250)}@media(max-width:65rem){.ds-link-item{display:grid;grid-template-columns:0 1fr auto;gap:.24rem 0}.ds-link-item strong,.ds-link-item span{grid-column:2;margin:0}.ds-link-item svg{grid-column:3;grid-row:1/3}}@media(max-width:50rem){.ds-link-item span{font-size:.96rem;overflow-wrap:anywhere}}.ds-link-item strong{font-weight:530;color:inherit}.ds-link-item svg{flex-shrink:0;width:1.15em;height:1.15em;transition:transform .28s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-link-item:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-link-item:hover svg{transform:translate(2px,-3px);color:var(--accent,#ff471c)}}.ds-link-item:active{color:var(--ink,#191916)}@media(prefers-reduced-motion:reduce){.ds-link-item,.ds-link-item svg,.ds-link-item span,.ds-link-item::before{transition:none!important;transform:none!important}}"
+    },
+    {
+      "name": "WhatsApp em destaque",
+      "kind": "custom",
+      "refersTo": "featured",
+      "description": "Primeiro link de contato do diretório.",
+      "html": "<a class=\"ds-featured\" href=\"https://wa.me/5547997431069\"><strong>Falar comigo no WhatsApp</strong><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-featured{font-family:\"Inter Tight\",sans-serif;box-sizing:border-box}.ds-featured{display:flex;align-items:center;text-decoration:none;gap:.85rem;min-height:4.75rem;font-size:clamp(1.1rem,1.5vw,1.45rem);letter-spacing:-.015em;background:var(--ink,#191916);color:var(--paper,#f8f8f5);padding:1rem 1.4rem;border-radius:12px;justify-content:space-between}.ds-featured svg{color:var(--accent,#ff471c)}@media(max-width:50rem){.ds-featured{min-height:4rem;font-size:clamp(1rem,4.5vw,1.18rem);padding-inline:1rem}}.ds-featured strong{font-weight:530;color:inherit}.ds-featured svg{flex-shrink:0;width:1.15em;height:1.15em;transition:transform .28s var(--ease,cubic-bezier(.18,.82,.24,1))}.ds-featured:focus-visible{outline:3px solid #b43512;outline-offset:4px}@media(hover:hover){.ds-featured:hover svg{transform:translate(2px,-3px);color:var(--accent,#ff471c)}}.ds-featured:active{color:var(--paper,#f8f8f5)}@media(prefers-reduced-motion:reduce){.ds-featured,.ds-featured svg,.ds-featured span,.ds-featured::before{transition:none!important;transform:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Capa em movimento",
+    "overview": "O nome de Miguel ocupa duas linhas, com um ponto laranja junto ao sobrenome. Na página inicial, um anel de 116 lâminas acompanha a apresentação do empresário. As mesmas lâminas formam um Z na biografia.\n\nEm `/links/`, o nome e uma imagem do anel identificam o perfil. Os contatos aparecem primeiro, seguidos pelas empresas, pelos canais e pelas leituras.",
+    "keyCharacteristics": [
+      "Monograma MZ no topo e pontuação laranja nos títulos principais.",
+      "Tipografia compacta nos títulos e entrelinhas abertas nos parágrafos.",
+      "Empresas e contatos em linhas separadas por filetes."
+    ],
+    "rules": [],
+    "dos": [
+      "Do manter o contorno de foco de 3px com afastamento de 4px.",
+      "Do preservar a navegação em linha quando o menu móvel estiver indisponível."
+    ],
+    "donts": [
+      "Don't aplicar sombras às linhas de empresas e contatos.",
+      "Don't exibir controles de giro quando a escultura estiver estática."
+    ]
+  }
+}

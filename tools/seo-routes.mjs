@@ -6,6 +6,11 @@ const documentLinks = `<${canonical}>; rel="canonical", <${canonical}llms.txt>; 
 // lists, wildcards and q=0 keep HTML. No user-agent-based content selection.
 export const seoRoutes = [
   {
+    src: "^/projetos(?:/.*)?$",
+    status: 308,
+    headers: { Location: "/#empresas" },
+  },
+  {
     src: "^/(?:index\\.html)?$",
     headers: { Vary: "Accept", Link: alternateLinks },
     continue: true,
@@ -19,22 +24,38 @@ export const seoRoutes = [
   },
   {
     src: "^/index\\.md$",
-    headers: { "Content-Type": "text/markdown; charset=utf-8", Link: documentLinks, "X-Content-Type-Options": "nosniff" },
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Link: documentLinks,
+      "X-Content-Type-Options": "nosniff",
+    },
     continue: true,
   },
   {
     src: "^/README\\.md$",
-    headers: { "Content-Type": "text/markdown; charset=utf-8", Link: '<https://github.com/miguelzacca/miguelzacca>; rel="canonical"', "X-Content-Type-Options": "nosniff" },
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Link: '<https://github.com/miguelzacca/miguelzacca>; rel="canonical"',
+      "X-Content-Type-Options": "nosniff",
+    },
     continue: true,
   },
   {
     src: "^/llms(?:-full)?\\.txt$",
-    headers: { "Content-Type": "text/plain; charset=utf-8", Link: documentLinks, "X-Content-Type-Options": "nosniff" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      Link: documentLinks,
+      "X-Content-Type-Options": "nosniff",
+    },
     continue: true,
   },
   {
     src: "^/profile\\.jsonld$",
-    headers: { "Content-Type": "application/ld+json; charset=utf-8", Link: documentLinks, "X-Content-Type-Options": "nosniff" },
+    headers: {
+      "Content-Type": "application/ld+json; charset=utf-8",
+      Link: documentLinks,
+      "X-Content-Type-Options": "nosniff",
+    },
     continue: true,
   },
 ];
@@ -46,8 +67,10 @@ export function seoResponse(pathname, headers = {}, method = "GET") {
   for (const route of seoRoutes) {
     if (!new RegExp(route.src).test(pathname)) continue;
     if (route.methods && !route.methods.includes(method)) continue;
-    if (route.has?.some((condition) => !new RegExp(condition.value).test(headers[condition.key] || ""))) continue;
+    if (route.has?.some((condition) => !new RegExp(condition.value).test(headers[condition.key] || "")))
+      continue;
     Object.assign(result.headers, route.headers);
+    if (route.status) result.status = route.status;
     if (route.dest) result.pathname = route.dest;
     if (!route.continue) break;
   }

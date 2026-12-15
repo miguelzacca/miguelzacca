@@ -71,7 +71,7 @@ for (const profile of ["desktop-local", "mobile-throttled"]) {
           navigation.transferSize +
           resources.reduce((total, entry) => total + entry.transferSize, 0),
         requests: resources.length + 1,
-        sceneReady: document.querySelector("canvas").dataset.ready === "true",
+        sceneReady: Boolean(document.querySelector(".piece.live")),
         userAgent: navigator.userAgent,
       };
     });

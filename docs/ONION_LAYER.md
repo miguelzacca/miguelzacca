@@ -1,5 +1,7 @@
 # A última camada do portfólio
 
+> Registro histórico da antiga seção pública. A versão atual está em [ART_DIRECTION.md](ART_DIRECTION.md).
+
 Experiência adicionada depois do contato e da assinatura, imediatamente antes do footer. Prévia local: `http://127.0.0.1:4173/#outra-rota`. A capa `assets/onion-cover.svg` destaca a seção correspondente no README, sem ser carregada pela landing page.
 
 ## Direção e copy

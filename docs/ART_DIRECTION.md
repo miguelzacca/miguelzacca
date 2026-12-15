@@ -1,42 +1,11 @@
-# Engenharia de produto, em construção
+# Portfólio de Miguel Zacca
 
-Papel quente, verde tinta, metal usinado e relações desenhadas. A identidade de Miguel conduz a página: as mesmas oito peças que formam o MZ se soltam, atravessam os capítulos, enquadram o produto, apoiam sua engenharia e retornam à assinatura. A Conectei é o principal case; o encerramento volta à pessoa e aos contatos autorizados.
+A identidade e os componentes estão em [DESIGN.md](../DESIGN.md). A página principal apresenta Miguel como empresário de 20 anos. O contato direto fica disponível desde a abertura. A seção de empresas começa pela Conectei, com telas de demonstração e link para a documentação pública. A Volts Lab aparece pela marca. O guia público de acesso via Tor encerra a leitura.
 
-## Sequência editorial
+## Movimento
 
-1. **Quem / o quê / próximo passo:** Miguel Zacca, Product Engineer e criador da Conectei. Proposta, acesso ao trabalho e contato visíveis juntos em 1366 × 768.
-2. **Problema, público e papel:** uma rotina imobiliária fragmentada, corretores e equipes, criação do produto da experiência à operação.
-3. **Três decisões:** começar e retomar uma pesquisa; organizar a rotina; interpretar uma estimativa com faixa e confiança. Cada explicação acompanha uma captura existente, real e com dados demonstrativos.
-4. **Continuidade e estado:** pesquisa, abordagem, relacionamento, decisão, operação e publicação; revisão humana; plataforma em operação. Sem resultados comerciais ou métricas de adoção inventados.
-5. **Engenharia:** 1M+ linhas de código efetivo e 2.000+ arquivos de código operacional informados pelo autor, com data e escopo. Mapa de interface, aplicação, dados e serviços. A escala é contexto; as decisões sustentam o case.
-6. **Capacidades, pessoa e contato:** capacidades ligadas a evidências, trabalho atual sem trajetória inventada, WhatsApp Business, e-mail e Instagrams autorizados.
-
-## Uma escultura, sete formações
-
-O monograma encontrado no repositório já era geometria procedural em Three.js, com SVG como alternativa estática. A reconstrução preserva os oito membros, os materiais, juntas e iluminação de estúdio. Não há troca de modelos ou cenas independentes para simular continuidade.
-
-`journey.js` define uma partitura em coordenadas do documento: MZ → peças separadas → espiral espacial → lâminas agrupadas → moldura → cantos abertos → apoios do mapa. As formações se interpolam membro por membro, incluindo comprimento, seção, posição e rotação. A escala e as trajetórias têm espaços próprios no layout.
-
-| Momento          | Comunica                                             | Início e término                                                                                                                                                                                                                                                                                                    | Ao subir                                                                               | Touch                                                                                                                   | Movimento reduzido / falha                                                                                                                            |
-| ---------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identidade       | Uma assinatura construída por partes                 | HTML imediato; o monograma aguarda invisível pelo primeiro quadro desmontado e se monta em cerca de 1,8 s. SVG imediato com movimento reduzido ou sem JavaScript, e restaurado em caso de falha. Botão permite separar/reunir. Ao rolar, a montagem deixa seu estudo, se abre e gira no intervalo anterior ao case. | A partitura é percorrida ao contrário, com as mesmas peças; não reinicia a introdução. | Estudo abaixo dos CTAs, botão por toque e um espaço vertical específico para a transformação.                           | SVG desenhado; sem importação Three.js com preferência inicial reduzida. Mudança de preferência ou perda de contexto restaura os elementos estáticos. |
-| Produto          | As peças da identidade passam a sustentar o trabalho | A escultura se alinha aos limites reais de cada captura. Na mudança de tarefa, os oito membros se abrem, a tela muda e a moldura fecha. Texto essencial fica em HTML estável.                                                                                                                                       | Captura e montagem anteriores retornam com a posição de rolagem.                       | Capturas em seus próprios artigos, sem sticky ou carrossel. A moldura adapta altura e largura ao recorte vertical real. | Figuras e explicações completas. Sem JavaScript, todas as capturas permanecem em seus artigos.                                                        |
-| Engenharia       | Responsabilidades distintas compõem um produto       | A moldura se desfaz e seus membros formam quatro apoios ao redor dos botões reais. Seleção, foco ou setas destacam a responsabilidade, seu caminho e suas decisões.                                                                                                                                                 | Seleção persiste; apoios se soltam e retornam à forma anterior.                        | Mapa recomposto, botões de toque, detalhes abaixo. Não exige hover.                                                     | Mapa HTML/SVG; seleção imediata. Sem JavaScript, os quatro painéis ficam expostos.                                                                    |
-| Retorno à pessoa | A autoria permanece do início ao fim                 | Peças se agrupam em uma estrutura lateral nas capacidades, recompõem MZ no Sobre, se soltam outra vez e encerram em uma montagem ampla depois dos canais de contato.                                                                                                                                                | Reversão integral da mesma partitura.                                                  | Trajetórias nas margens durante leitura; assinatura final tem área própria.                                             | Monograma estático no Sobre e encerramento; layout preservado.                                                                                        |
-
-Nas faixas de leitura, as peças se recolhem às margens; não atravessam o eixo principal de texto. Cabeçalho, botões, imagens e leitura têm prioridade de composição. O canvas transparente nunca recebe eventos de ponteiro. Não há interceptação de wheel/touch, rolagem horizontal obrigatória, som, cursor customizado ou texto essencial dentro de canvas.
-
-## Responsabilidades do código
-
-- `index.html`: conteúdo, metadados, âncoras, figuras, painéis e espaços das esculturas, disponíveis antes do JavaScript.
-- `styles.css`: tokens, composição, camadas, estados e breakpoints. Fontes locais existentes; espaços reservados evitam reflow ao ativar a cena.
-- `script.js`: navegação, dialogs, zoom, etapas do case, mapa e coordenação da cena. Listeners usam AbortController; observers e animações são descartados ao sair.
-- `journey.js`: medidas do documento e formas ao longo da rolagem. A moldura consulta o elemento de imagem real; o mapa consulta seus limites reais. Medidas se atualizam após resize, fontes e mudanças de layout.
-- `scene.js`: oito membros persistentes, materiais, luzes, juntas, interpolação geométrica e renderização. Canvas único no viewport; DPR limitado e qualidade adaptativa. Cessa de renderizar após acomodar, fora do viewport, em aba oculta, durante overlays e ao descartar. Em janelas móveis muito baixas, o módulo é carregado quando a escultura entra na área visível.
-- `assets/portfolio-social.png`: imagem social pessoal, reproduzível por `tools/build-social.mjs`, com monograma e fontes existentes.
-
-Nenhum framework, motor de animação ou dependência de runtime foi adicionado. Web Animations cuida de transições pontuais; Three.js cuida da geometria. Não há novas telas fictícias, métricas de produto fabricadas ou retrato gerado.
-
-## Revisão crítica
-
-A primeira versão completa continha o MZ apenas no estudo de abertura. Isso não atendia à intenção de uma identidade que conduz a experiência. Depois da correção do autor, a cena passou a ser contínua do início ao fim. A revisão de capturas levou a separar legendas da moldura física, ajustar a altura do palco do produto, recompor as trajetórias no celular e simplificar o rodapé para que a montagem final tenha espaço.
+- A introdução do nome e da escultura acontece sobre o HTML legível. A rolagem é nativa.
+- A escultura usa um único canvas WebGL2 e 116 lâminas de geometria instanciada. A abertura aceita arraste horizontal, teclado pelo controle de rotação e retorno à posição inicial. O gesto vertical permanece com o navegador.
+- Em Sobre, as mesmas lâminas formam o Z. As posições do modelo acompanham o avanço ou o retorno da rolagem. As telas da Conectei e a tipografia usam timelines de CSS com alternativa estática.
+- Os arquivos WebP são renderizações da geometria de `scene.js`. Mantêm a composição quando WebGL ou JavaScript estão indisponíveis, e quando o usuário pede movimento reduzido ou economia de dados.
+- A página de links prioriza mensagens e e-mail, depois empresas, canais e leitura. Toda a navegação funciona sem JavaScript.

@@ -199,7 +199,7 @@ test("entrances pause offscreen, end after settling and respect motion changes",
       .locator(".network-layer")
       .evaluate((el) => el.getAnimations({ subtree: true }).length),
   ).toBe(0);
-  await expect(page.locator(".network-terminal__end")).toHaveCSS(
+  await expect(page.locator(".network-console")).toHaveCSS(
     "opacity",
     "1",
   );
@@ -256,39 +256,8 @@ test("no JavaScript leaves the destination, downloads and guide usable", async (
   await context.close();
 });
 
-test("adding the epilogue preserves the original sculpture score and lets it exit", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-  const comparison = await page.evaluate(async () => {
-    const { createJourney } = await import("/journey.js");
-    const section = document.querySelector(".network-layer");
-    const parent = section.parentElement;
-    const withEpilogue = createJourney();
-    withEpilogue.measure();
-    const positions = [
-      0,
-      ...[".assembly__space", ".about-monogram", ".contact-emblem"].map(
-        (selector) => {
-          const r = document.querySelector(selector).getBoundingClientRect();
-          return (
-            r.top + window.scrollY + r.height / 2 - window.innerHeight * 0.48
-          );
-        },
-      ),
-    ];
-    const actual = positions.map((y) => withEpilogue.state(y, 1, false));
-    section.remove();
-    const withoutEpilogue = createJourney();
-    withoutEpilogue.measure();
-    const expected = positions.map((y) => withoutEpilogue.state(y, 1, false));
-    parent.append(section);
-    return { actual, expected };
-  });
-  expect(comparison.actual).toEqual(comparison.expected);
-  await page.locator(".network-guide").scrollIntoViewIfNeeded();
-  await expect(page.locator("#signature-canvas")).toHaveCSS("opacity", "0");
-  await page.locator(".about-monogram").scrollIntoViewIfNeeded();
-  await expect(page.locator("#signature-canvas")).toHaveCSS("opacity", "1");
+test("the public epilogue has no overlap with the WebGL scene", async ({page}) => {
+  await page.goto("/#outra-rota");
+  await expect(page.locator(".network-console")).toBeInViewport();
+  await expect(page.locator("#signature-canvas")).not.toBeInViewport();
 });

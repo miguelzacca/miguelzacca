@@ -41,6 +41,7 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url, "http://localhost");
     const seo = seoResponse(decodeURIComponent(url.pathname), request.headers, request.method);
+    if (seo.status) return response.writeHead(seo.status, seo.headers).end();
     const pathname = seo.pathname;
     // Keep relative assets correct when the local review URL omits its slash.
     // The production preview still returns 404: onion is not part of dist.

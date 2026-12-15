@@ -2,20 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://miguelzacca.dev/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://miguelzacca.dev/links/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://miguelzacca.dev/projetos/arbo/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/conectei/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/fermento/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/obaoba/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/prado/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/torra/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/universedigital/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://miguelzacca.dev/projetos/voltslab/</loc><lastmod>2026-11-15</lastmod></url>
 </urlset>
