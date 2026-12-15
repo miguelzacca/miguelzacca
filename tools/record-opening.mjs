@@ -17,10 +17,7 @@ await page.route("**/assets/signature.js", async (route) => {
 await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(800);
 await page.screenshot({ path: `${directory}/before-scene.png` });
-await page.locator('#signature-canvas[data-ready="true"]').waitFor();
-await page.waitForFunction(
-  () => document.querySelector("#signature-canvas").dataset.morph === "1.000",
-);
+await page.locator(".piece.live").waitFor();
 await page.waitForTimeout(2100);
 await page.screenshot({ path: `${directory}/assembled.png` });
 const video = page.video();

@@ -1,5 +1,7 @@
 # Reconstrução — engenharia de produto em movimento
 
+> Histórico da versão anterior. Para a versão atual, consulte [a direção visual](ART_DIRECTION.md) e [a validação](VALIDATION.md).
+
 ## Ponto de partida / 12 de setembro de 2026
 
 Repositório confirmado: `miguelzacca/miguelzacca`, pacote `miguel-zacca-portfolio`, HEAD inicial `f4549f2`. Worktree único e limpo. Branch de trabalho: `redesign/product-in-motion`. Não foi encontrado AGENTS.md no projeto nem nos diretórios ancestrais consultados. Nenhum repositório do aplicativo Conectei foi aberto ou modificado.

@@ -1,11 +1,13 @@
-﻿# Recortes para revisão do PR
+# Surface Web
 
-Capturas locais da reconstrução, em 1366 × 768, Chromium 153. A interface da Conectei é um asset existente com dados demonstrativos. Não são capturas de contas de clientes.
+Capturas locais em Chromium, com telas demonstrativas da Conectei. A versão para desktop usa uma janela de 1366 × 768. As duas últimas imagens mostram a abertura e o diretório em 390 px de largura.
 
-![Abertura — identidade e acesso ao trabalho](identity.png)
+![Abertura e controle de rotação](identity.png)
 
-![As mesmas peças do MZ enquadram a pesquisa imobiliária](product.png)
+![Conectei e acesso à documentação](product.png)
 
-![As peças apoiam o mapa de responsabilidades da engenharia](engineering.png)
+![Visão de negócio e escultura em Z](about.png)
 
-Esses recortes mostram estados da composição. A matriz completa de antes/depois e os vídeos ficam preservados localmente em `.tmp-redesign`. Consulte [validação](../VALIDATION.md) e [direção de arte](../ART_DIRECTION.md) para reproduzir a experiência, os movimentos e os testes.
+<img src="mobile.png" width="360" alt="Abertura no celular" /> <img src="links.png" width="360" alt="Diretório de links no celular" />
+
+Veja também a [direção visual](../ART_DIRECTION.md) e as [instruções de validação](../VALIDATION.md).

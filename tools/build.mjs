@@ -3,7 +3,6 @@ import { access, cp, mkdir, readFile, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generatedFiles, syncSeo } from "./seo.mjs";
-import { syncHomeProjects } from "./home.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.resolve(root, "dist");
@@ -22,7 +21,6 @@ await build({
 });
 
 if (!sceneOnly) {
-  await syncHomeProjects();
   await syncSeo();
   const html = await readFile(path.join(root, "index.html"), "utf8");
   const issues = [];
@@ -30,6 +28,7 @@ if (!sceneOnly) {
   const knownIds = new Set(ids);
   const requiredDestinations = [
     "https://conecteimob.com.br",
+    "https://voltslab.com.br/",
     "https://github.com/miguelzacca",
     "https://github.com/miguelzacca/miguelzacca#engenharia-do-produto",
     "https://wa.me/5547997431069",
@@ -42,50 +41,35 @@ if (!sceneOnly) {
       issues.push(`Existing destination must be preserved: ${destination}`);
   }
   if (ids.length !== knownIds.size) issues.push("Duplicate HTML IDs.");
-  if ((html.match(/<h1\b/g) || []).length !== 1)
-    issues.push("Expected one primary heading.");
-  if (!/<html[^>]+lang="pt-BR"/.test(html))
-    issues.push("Portuguese document language is missing.");
-  if (
-    !/<link[^>]+rel="canonical"[^>]+href="https:\/\/miguelzacca\.dev\/"/.test(
-      html,
-    )
-  ) {
+  if ((html.match(/<h1\b/g) || []).length !== 1) issues.push("Expected one primary heading.");
+  if (!/<html[^>]+lang="pt-BR"/.test(html)) issues.push("Portuguese document language is missing.");
+  if (!/<link[^>]+rel="canonical"[^>]+href="https:\/\/miguelzacca\.dev\/"/.test(html)) {
     issues.push("Canonical URL is missing or changed.");
   }
   const structuredData = [
-    ...html.matchAll(
-      /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
-    ),
+    ...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
   ];
   if (!structuredData.length) issues.push("Structured data is missing.");
   const schemaTypes = [];
   for (const [, json] of structuredData) {
     try {
       const data = JSON.parse(json);
-      schemaTypes.push(
-        ...(data["@graph"] || [data]).map((item) => item["@type"]),
-      );
+      schemaTypes.push(...(data["@graph"] || [data]).map((item) => item["@type"]));
     } catch {
       issues.push("Invalid JSON-LD.");
     }
   }
   for (const type of ["Person", "WebSite", "SoftwareApplication"]) {
-    if (!schemaTypes.includes(type))
-      issues.push(`Existing structured data must be preserved: ${type}`);
+    if (!schemaTypes.includes(type)) issues.push(`Existing structured data must be preserved: ${type}`);
   }
   for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     const url = match[1];
     if (/^(?:https?:|data:|mailto:|tel:|\/\/)/.test(url)) continue;
     if (url.startsWith("#")) {
-      if (!knownIds.has(url.slice(1)))
-        issues.push(`Broken section link: ${url}`);
+      if (!knownIds.has(url.slice(1))) issues.push(`Broken section link: ${url}`);
       continue;
     }
-    const filePath = path.resolve(
-      root,
-      url.split(/[?#]/)[0].replace(/^\//, ""),
-    );
+    const filePath = path.resolve(root, url.split(/[?#]/)[0].replace(/^\//, ""));
     if (!filePath.startsWith(root + path.sep)) {
       issues.push(`Asset path escapes project: ${url}`);
       continue;
@@ -94,13 +78,6 @@ if (!sceneOnly) {
       await access(filePath);
     } catch {
       issues.push(`Missing local asset: ${url}`);
-    }
-  }
-  for (const [, target, value] of html.matchAll(
-    /\bdata-count="(\d+)"[^>]*>([^<]*)</g,
-  )) {
-    if (Number(value.replace(/[^\d]/g, "")) !== Number(target)) {
-      issues.push(`Counter must include its final value in HTML: ${target}`);
     }
   }
   if (issues.length) throw new Error(issues.join("\n"));
@@ -114,10 +91,7 @@ if (!sceneOnly) {
     "index.html",
     "links",
     "styles.css",
-    "work.css",
     "script.js",
-    "journey.js",
-    "projetos",
     "robots.txt",
     "sitemap.xml",
     "README.md",
@@ -128,8 +102,7 @@ if (!sceneOnly) {
       recursive: true,
     });
   }
-  const sceneSize = (await stat(path.join(output, "assets", "signature.js")))
-    .size;
+  const sceneSize = (await stat(path.join(output, "assets", "signature.js"))).size;
   console.log(
     `Static site verified and copied to dist. Scene: ${(sceneSize / 1024).toFixed(1)} KiB before compression.`,
   );

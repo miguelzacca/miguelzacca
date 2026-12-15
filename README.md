@@ -1,9 +1,9 @@
 <!-- BEGIN GENERATED PROFILE -->
-## Miguel Zacca — Product Engineer, ex-hacker e criador da Conectei
+## Miguel Zacca — Empresário de 20 anos e fundador da Conectei
 
-Miguel Zacca é Product Engineer, ex-hacker e criador da Conectei, uma plataforma de inteligência e operação imobiliária. Seu trabalho reúne desenho da experiência, desenvolvimento da aplicação, dados, automações e operação.
+Miguel Zacca é um empresário de 20 anos, fundador da Conectei. Lidera mais de quatro empresas, com atuação em tecnologia imobiliária, suplementação, eventos e negócios digitais.
 
-A apresentação pública de Miguel inclui seu portfólio de ex-hacker. A chamada e o guia de acesso estão na seção Outra rota da landing; o portfólio correspondente é acessado pela rede Tor.
+Entre suas empresas estão a Conectei, que atende corretores e imobiliárias no litoral catarinense e em outras regiões, e a Volts Lab, marca de suplementos. Também atua na produção de eventos e em soluções digitais, como plataformas de venda e tours virtuais para construtoras.
 
 ### Contatos e links oficiais
 
@@ -13,6 +13,7 @@ A apresentação pública de Miguel inclui seu portfólio de ex-hacker. A chamad
 - Instagram pessoal: [@mz_miguelzacca](https://www.instagram.com/mz_miguelzacca/)
 - Instagram da Conectei: [@conectei.imob](https://www.instagram.com/conectei.imob/)
 - Produto: [Conectei](https://conecteimob.com.br)
+- [Volts Lab](https://voltslab.com.br/)
 - GitHub da Conectei: [conecteimob](https://github.com/conecteimob)
 
 - [Portfólio na Surface Web](https://miguelzacca.dev/)
@@ -22,7 +23,7 @@ A apresentação pública de Miguel inclui seu portfólio de ex-hacker. A chamad
 - [Conteúdo completo para agentes](https://miguelzacca.dev/llms-full.txt)
 - [Dados estruturados JSON-LD](https://miguelzacca.dev/profile.jsonld)
 
-Atualização deste perfil: 2026-11-15.
+Atualização deste perfil: 2026-12-15.
 <!-- END GENERATED PROFILE -->
 
 ---
@@ -327,7 +328,7 @@ A superfície apresentada aqui representa trabalho de ponta a ponta em produto, 
 
 <p align="center">
   <a href="https://miguelzacca.dev" title="Conhecer o portfólio profissional de Miguel Zacca">
-    <img src="./assets/profile-cover.svg" alt="Miguel Zacca — Product Engineer. Produtos digitais construídos de ponta a ponta." width="100%">
+    <img src="./assets/portfolio-social.png" alt="Miguel Zacca, empresário de 20 anos e fundador da Conectei." width="100%">
   </a>
 </p>
 
@@ -337,7 +338,7 @@ A superfície apresentada aqui representa trabalho de ponta a ponta em produto, 
 
 <p align="center">
   <strong>miguelzacca.dev</strong><br>
-  <sub>PRODUCT ENGINEER &nbsp;·&nbsp; CREATOR OF CONECTEI</sub>
+  <sub>EMPRESÁRIO &nbsp;·&nbsp; FUNDADOR DA CONECTEI</sub>
 </p>
 
 <br>

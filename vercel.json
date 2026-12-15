@@ -19,6 +19,13 @@
       }
     },
     {
+      "src": "^/projetos(?:/.*)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#empresas"
+      }
+    },
+    {
       "src": "^/(?:index\\.html)?$",
       "headers": {
         "Vary": "Accept",

@@ -11,8 +11,8 @@ O README continua sendo a documentação pública detalhada da Conectei.
 3. Execute `npm run seo:generate` e inclua os arquivos gerados no commit.
 4. Execute `npm run lint`, `npm run build` e `npm run test:seo`.
 
-O gerador altera somente a região marcada no `<head>` do HTML e a introdução
-marcada do README. Não altera o corpo, o CSS, imagens, animações ou navegação da
+O gerador atualiza a região marcada no `<head>` do HTML, a introdução
+marcada do README e o `ItemList` de `/links/` na ordem dos links visíveis. Não altera o corpo, o CSS, imagens, animações ou navegação da
 landing. Os contatos são conferidos contra os links visíveis; divergências
 interrompem o build. O build regenera e publica os arquivos; o CI também verifica
 se as versões commitadas estão sincronizadas antes do build.
@@ -37,6 +37,8 @@ O robots.txt permite crawling. Os arquivos de agentes complementam o HTML, sem
 troca de conteúdo por User-Agent, FAQ invisível, avaliações fictícias ou promessa
 de ranking/citação. A chamada de ex-hacker já faz parte da landing. O portfólio
 Onion e sua infraestrutura não são fontes de conteúdo deste gerador.
+
+A idade é fixa. Revise as ocorrências de `20 anos` no perfil, nas duas páginas, no README e no gerador de imagem social. Os números de cobertura citam a [página oficial da Conectei](https://conecteimob.com.br/) e a data da consulta. Ao atualizá-los, confira o escopo de cada medida.
 
 ## Referências
 
